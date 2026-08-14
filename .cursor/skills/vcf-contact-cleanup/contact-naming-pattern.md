@@ -37,7 +37,7 @@ FN:Full Name
 | Pure Chinese | ~85 | CJK only |
 | Digits in name | ~50 | floors, wards, product codes |
 | Myanmar script (မြန်မာ) | ~15 | romanized + native script |
-| Leading `&` | ~9 | former “And…” business glue |
+| Leading `&` / `$` | strip those characters from names |
 
 Average FN length ≈ **21** characters (range 1–69).
 
@@ -164,23 +164,45 @@ Preferred:
 
 Not: `BankKBZ`, `BatteryOlympic`, `TalkBread`, `GasButane`.
 
-### 5.2 Leading `&` (from old “And…” glue)
+### 5.2 Capitalize English words
 
-**Form:** `& Business Name…`
+**English word always Capitalize first letter**
 
-Examples:
+- `ok dollar` → `Ok Dollar`
+- `win lett mying tailor` → `Win Lett Mying Tailor`
+- `ko aung naing` → `Ko Aung Naing`
 
-- `& Ko Lay Paper Stationery`
-- `& Colour World Toner Cartridage Gandamar`
-- `& Ministry of Electricity Power`
+Do not change Chinese or Myanmar-script characters.
 
-**Rule:** `&` means “and / partners” style business naming; keep readable spacing after `&`.
+### 5.3 ALL-CAPS brand names
 
-### 5.3 Business suffix words
+**Some Brand name CCTV, MRTV-4 keep All cap letter**
+
+Keep these (and similar known acronyms) in ALL CAPS:
+
+`CCTV`, `MRTV-4`, `MRTV`, `KBZ`, `AYA`, `MPT`, `IMCS`, `YCDC`, `ADSL`, `FTTX`, `MMQR`
+
+Example: `9 MRTV-4 Digital Showroom` — `MRTV-4` stays ALL CAPS.
+
+If unsure whether a token is an ALL-CAPS brand — ask first.
+
+### 5.4 Remove `&` and `$`
+
+**remove (&, $) character** — delete those characters only; keep the rest of the name; collapse spaces.
+
+| Before | After |
+|--------|--------|
+| `& Ko Lay Paper Stationery` | `Ko Lay Paper Stationery` |
+| `$OK Care` | `OK Care` |
+| `Alan Kurniawan Color & Comfort` | `Alan Kurniawan Color Comfort` |
+
+Do not delete the contact.
+
+### 5.5 Business suffix words
 
 `Co`, `Ltd`, `Limited`, `Company`, `Trading`, `Service`, `Center`, `Shop` often appear at the end — keep brand/person first, legal form last when clear.
 
-### 5.4 Moved tags at end (~31)
+### 5.6 Moved tags at end (~31)
 
 Some names end with tags formerly glued in front: `Bill`, `Home`, `Body`, `Five`, `Cake`, `Head`, `Eain`, …
 
@@ -222,8 +244,9 @@ When fixing dirty input, apply:
    Brand + Type + [Branch/Location]
    e.g. KBZ Bank Thaketa
 
-5) Business and-partners
-   & Name …
+5) Business name
+   Brand + Type + Location
+   (no leading & or $)
 
 6) Native Myanmar
    Romanized … မြန်မာ …
@@ -239,6 +262,9 @@ When fixing dirty input, apply:
 | Clear Chinese spaced `名 姓` | **Chinese Order Option1** |
 | `Ko` / `Aye` / `Shwe` / roles | **Burmese roles okay** — space, don’t over-reorder |
 | `BankKBZ` / `TalkBread` / similar | **English brand** — space + reorder to Brand Type |
+| English words not title-cased | **Capitalize first letter** |
+| Brand acronyms `CCTV`, `MRTV-4`, … | **Keep All cap letter** |
+| `&` or `$` in the name | **Remove those characters**; keep the rest |
 | Title/org Chinese (`老师`, `南友`, `营业厅`) | **Ask before editing** |
 | Unclear brand vs person order | **Ask before editing** |
 | Unsure of any rename | **Ask before editing** |

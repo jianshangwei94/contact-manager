@@ -1,18 +1,19 @@
 ---
 name: vcf-contact-cleanup
 description: >-
-  Clean and normalize Apple/vCard (.vcf) contacts: move Last Name into First
-  Name (including Chinese), remove parentheses from names, make contact names
-  meaningful (add spaces, reorder words; Chinese Order Option1; Burmese roles
-  OK; English brand space+reorder), convert Myanmar +95 numbers to 09 while
-  keeping other country codes, check duplicate phones, merge with longest-name
-  suggestion but Always ask which name to keep, ask when unsure before editing,
-  ask before any contact deletion, preserve PHOTO unchanged, and after every
-  action report Total Contact plus a change summary. Before renaming, always
-  learn patterns from contact-naming-pattern.md first, then edit; if not sure
-  how to name a contact, ask the user first. Use when editing .vcf files,
-  contact names, Last/First Name fields, brackets, Burmese/Chinese names,
-  duplicate phones, photos, or Myanmar phone formatting (+95 / 09).
+  Clean and normalize Apple/vCard (.vcf) contacts: Last Name into First Name
+  (including Chinese); remove () 【】 []; meaningful names (spaces, reorder;
+  Chinese Option1; Burmese roles OK; English brand space+reorder; Capitalize
+  English; ALL-CAPS brands CCTV / MRTV-4; remove & $); Myanmar +95 to 09 (keep
+  other country codes). Duplicate phones/names: longest-name suggestion, Always
+  ask which name to keep. Same name with Different order (Chinese English or
+  Brand Name) is the same contact. Same phone but different contact: ask user
+  action let user make choice. If contact name properties are the same, merge
+  the contact person. Different names sharing a phone: notify first (Always do
+  this; double-check). Ask when unsure; ask before delete; preserve PHOTO;
+  report Total Contact after every action. Learn contact-naming-pattern.md
+  before renaming. Use when editing .vcf files, contact names, Last/First Name,
+  brackets, Burmese/Chinese names, duplicate phones, photos, or +95 / 09.
 ---
 
 # VCF Contact Cleanup
@@ -33,6 +34,19 @@ Apply these rules when cleaning or rewriting `.vcf` contact files.
 - Do not delete until the user confirms.
 - Show how many contacts would be removed and why (examples) before proceeding.
 
+**Always do this action — different names, shared phone**
+
+- if different contact name but phone number have one of the same number let me know first before merging and deletions.
+- **Double check it** every time (normalize phones first: `+95`/`959`/`09` as the same number).
+- **Always do this action** — never skip, even if the user said “merge all” in a previous step of the same task.
+- Report every group: shared phone(s), each different contact name, then wait. Do not merge or delete until the user confirms that group.
+
+**Merging rules**
+
+- The same name with Different order whatever chinese english or Brand Name
+- The same phone number but different contact ask user action let user make choice
+- check contact name of its properties if properties are are the same merge the contact person
+
 **every action show up the result of Total Contact and summarize what make changes**
 
 - After every action, report Total Contact (before and after) and a short summary of what changed.
@@ -48,6 +62,10 @@ Apply these rules when cleaning or rewriting `.vcf` contact files.
 
 - check the contact name if there is () edit and rename the contact name and remove bracket only
 
+- 【】 also to be remove (remove bracket characters only; keep the text inside)
+
+- [] also to be remove (remove bracket characters only; keep the text inside)
+
 **Make Sure do not delete the entire contact**
 
 - if there is +95 start with -> make this format 09
@@ -55,6 +73,10 @@ Apply these rules when cleaning or rewriting `.vcf` contact files.
 - Other country code keep it original
 
 - Let me know first before deleting any contact
+
+- if different contact name but phone number have one of the same number let me know first before merging and deletions. Double check it
+
+**Always do this action**
 
 - every action show up the result of Total Contact and summarize what make changes
 
@@ -65,6 +87,12 @@ Apply these rules when cleaning or rewriting `.vcf` contact files.
 - when there is duplicate phone number or duplicate contact name, always merging it with the longest contact name of the phone number
 
 - Always ask to which contact name I would prefer to keep
+
+- The same name with Different order whatever chinese english or Brand Name
+
+- The same phone number but different contact ask user action let user make choice
+
+- check contact name of its properties if properties are are the same merge the contact person
 
 - rename the contact name if there is need space add space. Check the contact name meaningful word if there is need to reorder -> reorder it. I want meaningful Contact name.
 
@@ -79,6 +107,12 @@ Options are
 - Burmese rols is okay
 
 - English word should be meaningful brand fix space and reorder list
+
+- English word always Capitalize first letter
+
+- Some Brand name CCTV, MRTV-4 keep All cap letter
+
+- remove (&, $) character
 
 - when need to rename the name of the contact learn my pattern firstly from contact-naming-pattern.md and then proceed the editing.
 
@@ -116,13 +150,17 @@ Verify after: Last / Middle / Prefix / Suffix are all empty; First Name matches 
 
 ## 2. Remove brackets from names only
 
-When a contact name contains `()` or fullwidth `（）`:
+When a contact name contains `()`, fullwidth `（）`, `【】`, or `[]`:
 
 1. Edit / rename the contact name.
 2. **Remove bracket characters only** — keep the text that was inside.
 3. Collapse extra spaces afterward.
 4. Update both `FN` and `N` name components.
 5. Do **not** delete the contact.
+
+**【】 also to be remove** — same rule as `()`: strip `【` and `】` only; keep inner text.
+
+**[] also to be remove** — same rule: strip `[` and `]` only; keep inner text.
 
 Examples:
 
@@ -132,6 +170,10 @@ Examples:
 | `(KhinHoney Chin Lay)` | `KhinHoney Chin Lay` |
 | `中国移动 （营业厅）` | `中国移动 营业厅` |
 | `U Tun Lin (Construction and Decoration` | `U Tun Lin Construction and Decstructions` |
+| `A Bank 【Shwe Taung Tan Branch】` | `A Bank Shwe Taung Tan Branch` |
+| `【金窝药店】 Ohh Shwe` | `金窝药店 Ohh Shwe` |
+| `Fatherland[FTL]` | `Fatherland FTL` |
+| `Win lett mying [tailor]` | `Win Lett Mying Tailor` |
 
 ## 3. Myanmar phone: `+95` → `09`
 
@@ -168,6 +210,15 @@ Steps:
 6. Report the duplicate groups with contact names — do **not** delete or merge yet.
 7. **Let me know first before deleting any contact** (or merging). Wait for user confirm before any remove/merge.
 
+**Always do this action:** if different contact name but phone number have one of the same number let me know first before merging and deletions. **Double check it.**
+
+- Sharing **even one** phone (after normalize) is enough.
+- **The same name with Different order whatever chinese english or Brand Name** — same tokens, different word order, still counts as the **same contact name** (not a “different contact”). Compare names as an order-independent token set after trim / case-fold / collapse spaces (Chinese characters, English words, and brand words all included). Examples: `Green Electronic Store` = `Electronic Green Store`; `Cake Boss Yangon` = `Boss Cake Yangon`; `简 尚全 Kyaw` = `尚全 Kyaw 简`.
+- Names that are **not** the same even after that order-insensitive compare count as **different contact name**.
+- **The same phone number but different contact ask user action let user make choice** — list the phone(s) and every distinct name; wait. Do not merge/delete those cards until the user chooses (merge / keep separate / which name).
+- **check contact name of its properties if properties are are the same merge the contact person** — compare identifying vCard properties (normalized TEL, EMAIL, ORG, ADR, URL). If the name is the same (including different order) **and** those properties are the same (equal sets, or one card’s properties are a subset of the other), merge into one person. Suggest the longest `FN`; still **Always ask to which contact name I would prefer to keep** before applying the keep-name.
+- Same display name + same phone: still report Total Contact first; do not silent-merge until the keep-name is chosen.
+
 Report format:
 
 ```text
@@ -182,25 +233,30 @@ Duplicate groups:
 - <phone> (<k> contacts)
   - Name A
   - Name B
+  - same-name different order: yes/no
+  - properties same: yes/no
+  - action: merge (ask keep-name) | ask user choice
 ```
 
 If user asks to fix uniqueness (merge):
 
-1. Propose merge plan (which contacts merge).
-2. Ask for confirm first (**Let me know first before deleting any contact**).
-3. **Always ask to which contact name I would prefer to keep**
-   - List every candidate name in the duplicate group.
+1. **Always do this action first:** double-check phones; list groups where **names differ** (after the order-insensitive same-name check) but **at least one phone is the same**. **The same phone number but different contact ask user action let user make choice.** Wait for confirm before merging or deletions.
+2. Auto-propose merge (still ask keep-name) when **check contact name of its properties if properties are are the same merge the contact person** — same name including **The same name with Different order whatever chinese english or Brand Name**, and TEL/EMAIL/ORG/ADR/URL match or one is a subset.
+3. Propose merge plan (which contacts merge vs which need a user choice).
+4. Ask for confirm first (**Let me know first before deleting any contact**).
+5. **Always ask to which contact name I would prefer to keep**
+   - List every candidate name in the duplicate group (include both orders when tokens match).
    - Suggest the **longest** name as default (see next rule), but **do not apply a name until the user chooses**.
    - Wait for the user’s preferred keep-name (or “use longest”) before merging that group.
-4. **when there is duplicate phone number or duplicate contact name, always merging it with the longest contact name of the phone number**
+6. **when there is duplicate phone number or duplicate contact name, always merging it with the longest contact name of the phone number**
    - Default recommendation only: longest `FN` by character length after trim.
    - If the user picks a different name, keep the user’s choice.
    - Non-kept names may be saved as aliases in `NOTE`.
-5. Only then merge; keep combined unique phones/emails/addresses/URLs/orgs.
-6. Report Total Contact before → after and summarize merges.
-7. **if there is photo keep it original do not make any changes** — preserve `PHOTO` from the card that has a photo (prefer the kept-name card’s photo if it has one; otherwise keep another card’s original photo unchanged — never re-encode).
+7. Only then merge; keep combined unique phones/emails/addresses/URLs/orgs.
+8. Report Total Contact before → after and summarize merges.
+9. **if there is photo keep it original do not make any changes** — preserve `PHOTO` from the card that has a photo (prefer the kept-name card’s photo if it has one; otherwise keep another card’s original photo unchanged — never re-encode).
 
-Also merge when **duplicate contact names** match (same `FN` after trim/case-fold as appropriate), still **Always ask to which contact name I would prefer to keep** (longest as suggestion only).
+Also merge when **duplicate contact names** match (same `FN` after trim/case-fold, **or** same tokens in different order for Chinese / English / Brand Name), still **Always ask to which contact name I would prefer to keep** (longest as suggestion only).
 
 Ask format example:
 
@@ -212,6 +268,17 @@ Candidate names:
   3. daw hmwe
   4. daw ni ni swe daw hmwe
 Which contact name do you prefer to keep? (number / exact name / "longest")
+
+Same name, different order (Brand) — properties match, propose merge:
+  1. Green Electronic Store  (suggested: longest)
+  2. Electronic Green Store
+Which contact name do you prefer to keep?
+
+Same phone, different contact — ask user action let user make choice:
+Phone: 09772889922
+  1. Pun Hlaing Hospital  (suggested: longest)
+  2. Pun Hlaing Taw Win
+Merge, keep separate, or pick keep-name?
 ```
 
 ## 5. Keep photos original
@@ -235,7 +302,7 @@ Which contact name do you prefer to keep? (number / exact name / "longest")
 
 1. **Read [contact-naming-pattern.md](contact-naming-pattern.md) first** (every rename session).
 2. Learn my pattern firstly from that file, then proceed the editing.
-3. Match proposed renames to the templates there (Burmese role, Chinese Option1, mixed, brand, `&`, Myanmar script).
+3. Match proposed renames to the templates there (Burmese role, Chinese Option1, mixed, brand, Myanmar script, Title Case, ALL-CAPS brands, no `&`/`$`).
 4. **if there is not sure to naming them let me know first** — list unsure names with options; wait for the user; do not edit those yet.
 5. Only then apply clear renames; sync `FN` + `N`; preserve `PHOTO`; never delete contacts.
 
@@ -244,6 +311,9 @@ Which contact name do you prefer to keep? (number / exact name / "longest")
 - **Chinese Order Option1**
 - **Burmese rols is okay**
 - **English word should be meaningful brand fix space and reorder list**
+- **English word always Capitalize first letter**
+- **Some Brand name CCTV, MRTV-4 keep All cap letter**
+- **remove (&, $) character**
 
 ### How to apply
 
@@ -273,12 +343,27 @@ Which contact name do you prefer to keep? (number / exact name / "longest")
      - `BatteryOlympic Sale` → `Olympic Battery Sale`
      - `TalkBread Myanmar` → `Bread Talk Myanmar`
      - `GasButane Filler` → `Butane Gas Filler`
-   - Leading glued `And…` business names may become `& …` after spacing.
    - Only apply **known/clear** brand reorders. If unsure (Hotel/Attorney/Cafe swaps, etc.) — **ask first**.
 
-5. After renames: sync `FN` and `N` First Name (`N:;Name;;;`); preserve `PHOTO`; never delete contacts.
+5. **English word always Capitalize first letter**
+   - Title-case English words: `ok dollar` → `Ok Dollar`, `win lett mying` → `Win Lett Mying`.
+   - Do not change Chinese or Myanmar-script characters.
+   - Burmese romanized names still get first-letter caps (`ko aung` → `Ko Aung`).
 
-6. Report Total Contact + how many names changed + examples; list skipped/unsure names for user decision.
+6. **Some Brand name CCTV, MRTV-4 keep All cap letter**
+   - Keep known acronym/brand tokens in ALL CAPS, including: `CCTV`, `MRTV-4`, `MRTV`, `KBZ`, `AYA`, `MPT`, `IMCS`, `YCDC`, `ADSL`, `FTTX`, `MMQR`.
+   - If unsure whether a token is an ALL-CAPS brand — **ask first**.
+   - Do not force ALL CAPS on normal English words.
+
+7. **remove (&, $) character**
+   - Delete `&` and `$` from the contact name; keep the other text.
+   - Collapse extra spaces afterward.
+   - Examples: `& Ko Lay Paper Stationery` → `Ko Lay Paper Stationery`; `$OK Care` → `OK Care`.
+   - Do not delete the contact.
+
+8. After renames: sync `FN` and `N` First Name (`N:;Name;;;`); preserve `PHOTO`; never delete contacts.
+
+9. Report Total Contact + how many names changed + examples; list skipped/unsure names for user decision.
 
 **Pattern reference:** [contact-naming-pattern.md](contact-naming-pattern.md) is mandatory reading before renaming — learn patterns first, then edit; if not sure to naming them, let the user know first.
 
@@ -287,17 +372,20 @@ Which contact name do you prefer to keep? (number / exact name / "longest")
 ```text
 Task Progress:
 - [ ] Count input contacts (Total Contact before)
-- [ ] Remove () / （） from FN + N (brackets only); preserve PHOTO unchanged
+- [ ] Remove () / （） / 【】 / [] from FN + N (brackets only); preserve PHOTO unchanged
 - [ ] Report Total Contact + summary of bracket renames
 - [ ] Move Last (+ Mid/Prefix/Suffix) into First Name; include Chinese; preserve PHOTO
 - [ ] Report Total Contact + summary of Last→First moves
 - [ ] BEFORE rename: read contact-naming-pattern.md and learn patterns
-- [ ] Meaningful names: add spaces; Chinese Option1; Burmese roles OK; English brand reorder (follow patterns)
+- [ ] Meaningful names: add spaces; Chinese Option1; Burmese roles OK; English brand reorder; Capitalize English; keep ALL-CAPS brands (CCTV, MRTV-4); remove & and $
 - [ ] if there is not sure to naming them let me know first (ask; do not edit unsure yet)
 - [ ] Proceed editing only clear matches; then report Total Contact + name-fix summary (+ unsure list)
 - [ ] Normalize +95 TEL → 09; leave other country codes; preserve PHOTO
 - [ ] Report Total Contact + summary of phone rewrites
 - [ ] Check no same phone number shared across different contacts
+- [ ] Same name, different order (Chinese / English / Brand Name) = same contact — propose merge if properties match
+- [ ] ALWAYS: the same phone number but different contact — ask user action let user make choice; do not merge/delete yet. Double-check it.
+- [ ] check contact name of its properties; if properties are the same, merge the contact person (ask keep-name first)
 - [ ] Report Total Contact + duplicate-phone-number summary (no delete yet)
 - [ ] If any delete/filter/merge is requested: ask user first, then wait for confirm
 - [ ] Always ask to which contact name I would prefer to keep (suggest longest)
@@ -348,7 +436,11 @@ Total Contact: 2624
 Summary:
 - Phones shared by 2+ contacts: 206
 - Contacts involved: 152
-- No contacts deleted (report only; waiting for confirm before merge/delete)
+- Same name, different order: proposed merge (ask keep-name)
+- Same properties: proposed merge the contact person
+- Different names sharing at least one phone: listed — ask user action let user make choice
+- Always do this action: no merge/delete until user confirms
+- No contacts deleted (report only)
 ```
 
 ```text
@@ -373,15 +465,24 @@ Confirm before deleting? (yes/no)
 
 - Parse vCards by `BEGIN:VCARD` / `END:VCARD`; never drop a card during cleanup.
 - When splitting `N`, respect `\;` escapes.
-- Fullwidth brackets `（）` count as brackets to remove.
+- Fullwidth brackets `（）` and `【】` count as brackets to remove (same as `()`).
+- 【】 also to be remove — keep the text inside.
+- [] also to be remove — keep the text inside.
 - After every action, report Total Contact before/after and summarize changes.
 - Never delete contacts silently — Let me know first before deleting any contact.
 - Duplicate phone-number check is report-first; merge/delete only after user confirm.
+- **Always do this action:** if different contact name but phone number have one of the same number let me know first before merging and deletions. Double check it.
+- The same name with Different order whatever chinese english or Brand Name — treat as the same contact name (order-insensitive token compare).
+- The same phone number but different contact ask user action let user make choice.
+- check contact name of its properties if properties are are the same merge the contact person (TEL/EMAIL/ORG/ADR/URL after phone normalize).
 - After uniqueness fixes, verify: phone numbers shared by 2+ contacts = 0.
 - if there is photo keep it original do not make any changes (`PHOTO` pass-through).
 - when there is duplicate phone number or duplicate contact name, always merging it with the longest contact name of the phone number
 - Always ask to which contact name I would prefer to keep (user choice overrides longest-name suggestion).
 - rename the contact name if there is need space add space; reorder for meaningful words; if not sure ask me before editing
 - Chinese Order Option1; Burmese roles okay; English meaningful brand fix space and reorder list
+- English word always Capitalize first letter
+- Some Brand name CCTV, MRTV-4 keep All cap letter
+- remove (&, $) character
 - when need to rename: learn my pattern firstly from contact-naming-pattern.md, then proceed editing
 - if there is not sure to naming them let me know first (do not guess)
